@@ -9,6 +9,8 @@
 pub use claviron;
 #[cfg(feature = "axum")]
 pub use claviron::axum;
+#[cfg(feature = "runner")]
+pub use claviron::package;
 #[cfg(all(feature = "runner", feature = "axum"))]
 pub use claviron::pipeline::routing::{Routable, register_routable};
 #[cfg(feature = "runner")]
@@ -49,6 +51,27 @@ mod options;
 mod runner;
 #[cfg(feature = "watch")]
 mod watch;
+/// Laravel on an Edge, as one feature: the PHP engines, the Laravel
+/// configuration parser and, with `broadcast`, the native broadcaster and its
+/// Edge routes. It starts no PHP application; the Edge's own configuration
+/// names the applications it hosts.
+#[cfg(feature = "edge")]
+pub struct Edge;
+
+#[cfg(feature = "edge")]
+impl claviron::Feature for Edge {
+    fn define(
+        definition: &mut claviron::Definition<'_>
+    ) -> claviron::runtime::registry::Result<()> {
+        definition.feature::<claviron_php::Php>()?;
+        edge::register(definition.undeclared())
+    }
+}
+
+/// A binary may start from it: `lumenize::Edge::from_args(...)`.
+#[cfg(feature = "edge")]
+impl claviron::Role for Edge {}
+
 #[cfg(feature = "broadcast")]
 pub use broadcast::LaravelBroadcastProvider;
 pub use congif::LaravelConfigProvider;

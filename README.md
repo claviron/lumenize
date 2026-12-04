@@ -90,11 +90,17 @@ The library has no default features. Configuration evaluation and
 `broadcast` enables the native broadcast adapter. These features compile
 capabilities; they do not register services or start an application.
 
-For a Claviron Edge, enable `edge` and call `lumenize::edge::register` in the
-host bootstrap after Edge has registered its host registry. It installs the
-Laravel PHP config parser. With `broadcast`, it also registers the native
-broadcaster and its Edge routes. Select `webtransport` for WebTransport
-sessions. Registration does not start a PHP application.
+Enable `edge` to compose a Laravel Edge with the `lumenize::Edge` role. It
+adds the PHP engines and Laravel config parser. With `broadcast`, it adds
+the native broadcaster and its Edge routes. Select `webtransport` for
+WebTransport sessions. The Edge's configuration names the PHP applications.
+Enable Claviron's `cli` Cargo feature to use `from_args`.
+
+```rust,ignore
+use claviron::Role;
+
+lumenize::Edge::from_args(claviron::package!())?.run().await
+```
 
 Hosts can also register individual adapters before configuration preparation
 and PHP execution:
@@ -138,6 +144,15 @@ lumenize = { version = "0.2", features = ["runner", "cli", "axum"] }
 for Artisan without a server or supervisor; `runner + cli` also enables
 `Options::from_args()`. Neither is enabled by default. The separate executable
 package selects only `cli` and does not own the reusable Runner API.
+
+```rust,no_run
+use lumenize::Runner;
+
+#[tokio::main]
+async fn main() -> lumenize::Result<()> {
+    Runner::from_args(lumenize::package!())?.run().await
+}
+```
 
 ## License
 

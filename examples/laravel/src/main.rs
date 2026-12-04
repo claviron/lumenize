@@ -1,6 +1,6 @@
-use lumenize::{Options, Runner};
+use lumenize::Runner;
 
 #[tokio::main]
 async fn main() -> lumenize::Result<()> {
-    Runner::new().with_options(Options::from_args()?).run().await
+    Runner::from_args(lumenize::package!())?.run().await
 }

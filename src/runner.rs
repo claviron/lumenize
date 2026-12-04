@@ -31,6 +31,33 @@ impl Runner {
         Self::default()
     }
 
+    /// Define a runner of this package, with the launch its command line
+    /// names. The package's version is recorded as the instance's build.
+    #[cfg(feature = "cli")]
+    pub fn from_args(package: claviron::Package) -> crate::Result<Self> {
+        let version = package.version;
+        Ok(Self::new().with_options(Options::from_args()?).with_bootstrap(
+            move |state| {
+                state
+                    .registry_ref()
+                    .insert(Arc::new(claviron::ApplicationBuild { version }))
+                    .map(|_| ())
+            },
+        ))
+    }
+
+    /// Give the application its own features: one type, or a tuple of them.
+    /// Each is defined once, in declaration order, in front of the owner.
+    pub fn with_features<F>(self) -> Self
+    where
+        F: claviron::Feature,
+    {
+        self.with_bootstrap(|state| {
+            claviron::Definition::new(state)?.feature::<F>()?;
+            Ok(())
+        })
+    }
+
     pub fn with_options(
         mut self,
         options: Options,
