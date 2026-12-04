@@ -90,16 +90,18 @@ The library has no default features. Configuration evaluation and
 `broadcast` enables the native broadcast adapter. These features compile
 capabilities; they do not register services or start an application.
 
-Enable `edge` to compose a Laravel Edge with the `lumenize::Edge` role. It
-adds the PHP engines and Laravel config parser. With `broadcast`, it adds
-the native broadcaster and its Edge routes. Select `webtransport` for
-WebTransport sessions. The Edge's configuration names the PHP applications.
-Enable Claviron's `cli` Cargo feature to use `from_args`.
+Enable `edge` to add `lumenize::Laravel` to an existing Claviron Edge. The
+feature adds the PHP engines and Laravel config parser. With `broadcast`, it
+also adds the native broadcaster and its Edge routes. Select `webtransport`
+for WebTransport sessions. The Edge's configuration names the PHP applications.
+
+Use `lumenize::Edge` to start with that feature selected. Enable Claviron's
+`cli` Cargo feature to use `from_args`.
 
 ```rust,ignore
 use claviron::Role;
 
-lumenize::Edge::from_args(claviron::package!())?.run().await
+lumenize::Edge::from_args(claviron::package!())?.serve().await
 ```
 
 Hosts can also register individual adapters before configuration preparation

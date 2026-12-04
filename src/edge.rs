@@ -1,6 +1,25 @@
 //! Laravel integration for applications that own a Claviron Edge.
 
 use claviron::runtime::{AppState, Register, registry};
+use claviron::{Definition, Feature, Role};
+
+/// Laravel support for an existing Edge. Its configuration names the
+/// applications that run on the PHP engines.
+pub struct Laravel;
+
+impl Feature for Laravel {
+    fn define(definition: &mut Definition<'_>) -> registry::Result<()> {
+        definition.feature::<claviron_php::Php>()?;
+        register(definition.undeclared())
+    }
+}
+
+/// Start an Edge with Laravel support.
+pub struct Edge;
+
+impl Role for Edge {
+    type Features = Laravel;
+}
 
 /// Install the Laravel config parser and, with `broadcast`, the native
 /// broadcaster and its Edge routes. Call during bootstrap after Edge has

@@ -17,7 +17,7 @@ type Registration = Box<dyn FnOnce(&AppState) -> registry::Result<()> + Send>;
 /// sockets, its Orbit lane, its routing, its workers. Claviron owns the PHP
 /// engine, services, signals, draining and finalization.
 #[derive(Default)]
-pub struct Runner {
+pub struct Lumenize {
     options: Options,
     request_mode: Option<crate::PhpRunner>,
     registrations: Vec<Registration>,
@@ -25,7 +25,7 @@ pub struct Runner {
     interceptor: Option<Registration>,
 }
 
-impl Runner {
+impl Lumenize {
     /// Create a runner whose application name is supplied by its options.
     pub fn new() -> Self {
         Self::default()
