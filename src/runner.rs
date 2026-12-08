@@ -31,19 +31,10 @@ impl Lumenize {
         Self::default()
     }
 
-    /// Define a runner of this package, with the launch its command line
-    /// names. The package's version is recorded as the instance's build.
+    /// Define a runner from the launch selected on the command line.
     #[cfg(feature = "cli")]
-    pub fn from_args(package: claviron::Package) -> crate::Result<Self> {
-        let version = package.version;
-        Ok(Self::new().with_options(Options::from_args()?).with_bootstrap(
-            move |state| {
-                state
-                    .registry_ref()
-                    .insert(Arc::new(claviron::ApplicationBuild { version }))
-                    .map(|_| ())
-            },
-        ))
+    pub fn from_args() -> crate::Result<Self> {
+        Ok(Self::new().with_options(Options::from_args()?))
     }
 
     /// Give the application its own features: one type, or a tuple of them.

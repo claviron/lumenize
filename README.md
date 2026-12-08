@@ -101,7 +101,7 @@ Use `lumenize::Edge` to start with that feature selected. Enable Claviron's
 ```rust,ignore
 use claviron::Role;
 
-lumenize::Edge::from_args(claviron::package!())?.serve().await
+lumenize::Edge::from_args()?.serve().await
 ```
 
 Hosts can also register individual adapters before configuration preparation
@@ -152,7 +152,7 @@ use lumenize::Runner;
 
 #[tokio::main]
 async fn main() -> lumenize::Result<()> {
-    Runner::from_args(lumenize::package!())?.run().await
+    Runner::from_args()?.run().await
 }
 ```
 

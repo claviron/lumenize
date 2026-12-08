@@ -9,8 +9,6 @@
 pub use claviron;
 #[cfg(feature = "axum")]
 pub use claviron::axum;
-#[cfg(feature = "runner")]
-pub use claviron::package;
 #[cfg(all(feature = "runner", feature = "axum"))]
 pub use claviron::pipeline::routing::{Routable, register_routable};
 #[cfg(feature = "runner")]
