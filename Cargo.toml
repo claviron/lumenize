@@ -1,6 +1,6 @@
 [package]
 name = "lumenize"
-version = "0.2.8"
+version = "0.2.9"
 publish.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -94,10 +94,9 @@ repository = "https://github.com/claviron/lumenize.git"
 # Public Claviron facade only; framework adapters never become core dependencies.
 claviron = { version = "0.2.11", default-features = false }
 claviron-broadcast = { version = "0.2.3", default-features = false }
-claviron-php = { version = "0.2.6" }
-lumenize = { path = ".", version = "0.2.8", default-features = false }
-#ext-php-rs v0.16.5 support 8.6.0
-ext-php-rs = { version = "0.16.5", default-features = false, features = ["embed", "enum", "observer", "runtime", "smartstring"] }
+claviron-php = { version = "0.2.7" }
+lumenize = { path = ".", version = "0.2.9", default-features = false }
+ext-php-rs = { version = "0.17.2", default-features = false, features = ["embed", "enum", "observer", "runtime", "smartstring"] }
 arc-swap = "1.9"
 async-trait = "0.1"
 clap = { version = "4", features = ["derive"] }
